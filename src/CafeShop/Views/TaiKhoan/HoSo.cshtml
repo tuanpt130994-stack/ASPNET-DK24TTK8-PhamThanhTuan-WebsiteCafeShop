@@ -1,0 +1,33 @@
+@model HoSoViewModel
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+}
+<section class="surface form-narrow">
+    <h1 class="mb-4">Hồ sơ cá nhân</h1>
+    <form asp-action="HoSo" method="post" novalidate>
+        <div class="mb-3">
+            <label asp-for="HoTen" class="form-label"></label>
+            <input asp-for="HoTen" class="form-control" autocomplete="name" />
+            <span asp-validation-for="HoTen" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" type="email" autocomplete="email" readonly disabled />
+        </div>
+        <div class="mb-3">
+            <label asp-for="SoDienThoai" class="form-label"></label>
+            <input asp-for="SoDienThoai" class="form-control" type="tel" autocomplete="tel" />
+            <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="DiaChi" class="form-label"></label>
+            <input asp-for="DiaChi" class="form-control" />
+            <span asp-validation-for="DiaChi" class="text-danger"></span>
+        </div>
+        <button class="btn btn-primary" type="submit">Lưu hồ sơ</button>
+    </form>
+    <a class="d-inline-block mt-3" asp-action="DoiMatKhau">Đổi mật khẩu</a>
+</section>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

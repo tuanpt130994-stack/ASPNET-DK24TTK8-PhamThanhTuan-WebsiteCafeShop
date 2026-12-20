@@ -1,0 +1,35 @@
+@model PhanTrangViewModel<DonHangTomTatViewModel>
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+}
+<h1 class="mb-4">Đơn hàng của tôi</h1>
+@if (Model.Items.Count == 0)
+{
+    <div class="surface empty-state">
+        <p>Bạn chưa đặt đơn hàng nào.</p>
+        <a class="btn btn-primary" asp-controller="SanPham" asp-action="Index">Xem sản phẩm</a>
+    </div>
+}
+else
+{
+    <div class="surface">
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead><tr><th scope="col">Mã đơn</th><th scope="col">Ngày đặt</th><th scope="col">Số sản phẩm</th><th scope="col">Tổng tiền</th><th scope="col">Trạng thái</th></tr></thead>
+                <tbody>
+                    @foreach (var don in Model.Items)
+                    {
+                        <tr>
+                            <td data-label="Mã đơn"><a asp-action="ChiTiet" asp-route-id="@don.MaDonHang">@don.MaHienThi</a></td>
+                            <td data-label="Ngày đặt" class="text-nowrap">@don.NgayDat.NgayGio()</td>
+                            <td data-label="Số sản phẩm">@don.SoSanPham</td>
+                            <td data-label="Tổng tiền" class="text-nowrap">@don.TongTien.DinhDangTien()</td>
+                            <td data-label="Trạng thái"><partial name="_TrangThaiDon" model="don.TrangThai" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <partial name="_PhanTrang" model="Model" />
+    </div>
+}

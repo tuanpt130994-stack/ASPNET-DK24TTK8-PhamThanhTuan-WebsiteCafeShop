@@ -1,0 +1,41 @@
+@model TrangChuViewModel
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+@section DauTrang {
+    <section class="hero">
+        <div class="container">
+            <h1>Cà phê và đồ uống giải khát</h1>
+            <p>Cà phê pha phin, trà trái cây, nước ép và cà phê đóng gói.</p>
+            <a class="btn" asp-controller="SanPham" asp-action="Index">Xem sản phẩm</a>
+        </div>
+    </section>
+}
+<section>
+    <h2 class="mb-3">Danh mục sản phẩm</h2>
+    <div class="row g-3">
+        @foreach (var danhMuc in Model.DanhMucs)
+        {
+            <div class="col-6 col-lg-3">
+                <a class="category-link" asp-controller="SanPham" asp-action="Index"
+                   asp-route-maDanhMuc="@danhMuc.MaDanhMuc">@danhMuc.TenDanhMuc <span aria-hidden="true">→</span></a>
+            </div>
+        }
+    </div>
+</section>
+<section class="section-gap">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="mb-0">Sản phẩm mới</h2>
+        <a asp-controller="SanPham" asp-action="Index">Xem tất cả <span aria-hidden="true">→</span></a>
+    </div>
+    @if (Model.SanPhamMoi.Count == 0)
+    {
+        <p class="surface empty-state">Hiện chưa có sản phẩm đang bán.</p>
+    }
+    <div class="row g-3 g-md-4">
+        @foreach (var sanPham in Model.SanPhamMoi)
+        {
+            <div class="col-6 col-lg-3"><partial name="_SanPhamThe" model="sanPham" /></div>
+        }
+    </div>
+</section>

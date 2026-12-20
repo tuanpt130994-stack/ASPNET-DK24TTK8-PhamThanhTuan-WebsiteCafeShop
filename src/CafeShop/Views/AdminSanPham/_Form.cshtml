@@ -1,0 +1,36 @@
+@model SanPhamFormViewModel
+<div class="mb-3">
+    <label asp-for="MaDanhMuc" class="form-label"></label>
+    <select asp-for="MaDanhMuc" asp-items="Model.DanhMucs" class="form-select"><option value="">Chọn danh mục</option></select>
+    <span asp-validation-for="MaDanhMuc" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="TenSanPham" class="form-label"></label>
+    <input asp-for="TenSanPham" class="form-control" />
+    <span asp-validation-for="TenSanPham" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="MoTa" class="form-label"></label>
+    <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="MoTa" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Gia" class="form-label"></label>
+    <input asp-for="Gia" class="form-control" type="number" min="1000" max="100000000" step="1" />
+    <span asp-validation-for="Gia" class="text-danger"></span>
+</div>
+<div class="form-check mb-3">
+    <input asp-for="TrangThai" class="form-check-input" />
+    <label asp-for="TrangThai" class="form-check-label"></label>
+    <span asp-validation-for="TrangThai" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="HinhMoi" class="form-label"></label>
+    @if (Model.HinhHienTai is not null)
+    {
+        <img class="d-block thumb-small mb-2" src="@Url.Content(Model.HinhHienTai.DuongDanAnh())" alt="Ảnh hiện tại" />
+    }
+    <input asp-for="HinhMoi" class="form-control" type="file" accept=".jpg,.jpeg,.png,.webp" aria-describedby="huong-dan-anh" />
+    <div id="huong-dan-anh" class="form-text">JPG, PNG hoặc WEBP, tối đa 2 MB.</div>
+    <span asp-validation-for="HinhMoi" class="text-danger"></span>
+</div>

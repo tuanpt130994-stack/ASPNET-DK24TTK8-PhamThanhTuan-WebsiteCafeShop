@@ -1,0 +1,49 @@
+@model SanPhamDanhSachViewModel
+@{
+    ViewData["Title"] = "Sản phẩm";
+}
+@section DauTrang {
+    <div class="catalog-banner">
+        <div class="container"><h1>Sản phẩm</h1></div>
+    </div>
+}
+<div class="row g-4">
+    <aside class="col-lg-3">
+        <form class="surface catalog-filter" method="get" asp-action="Index">
+            <h2 class="h5">Lọc sản phẩm</h2>
+            <div class="mb-3">
+                <label for="loc-ten" class="form-label">Tên sản phẩm</label>
+                <input id="loc-ten" class="form-control" type="search" name="tuKhoa" value="@Model.TuKhoa" />
+            </div>
+            <div class="mb-3">
+                <label for="loc-danh-muc" class="form-label">Danh mục</label>
+                <select id="loc-danh-muc" class="form-select" name="maDanhMuc">
+                    <option value="">Tất cả danh mục</option>
+                    @foreach (var danhMuc in Model.DanhMucs)
+                    {
+                        <option value="@danhMuc.MaDanhMuc" selected="@(danhMuc.MaDanhMuc == Model.MaDanhMuc)">@danhMuc.TenDanhMuc</option>
+                    }
+                </select>
+            </div>
+            <button class="btn btn-primary" type="submit">Lọc</button>
+            <a class="btn btn-link" asp-action="Index">Bỏ lọc</a>
+        </form>
+    </aside>
+    <section class="col-lg-9" aria-label="Kết quả tìm sản phẩm">
+        @if (Model.SanPhams.Items.Count == 0)
+        {
+            <p class="surface empty-state">Không tìm thấy sản phẩm phù hợp.</p>
+        }
+        else
+        {
+            <p class="text-muted mb-3">@Model.SanPhams.TongSo sản phẩm</p>
+            <div class="row g-3 g-md-4">
+                @foreach (var sanPham in Model.SanPhams.Items)
+                {
+                    <div class="col-6 col-md-4"><partial name="_SanPhamThe" model="sanPham" /></div>
+                }
+            </div>
+            <partial name="_PhanTrang" model="Model.SanPhams" />
+        }
+    </section>
+</div>

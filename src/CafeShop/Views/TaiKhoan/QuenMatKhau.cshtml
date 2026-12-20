@@ -1,0 +1,34 @@
+@model QuenMatKhauViewModel
+@{
+    ViewData["Title"] = "Quên mật khẩu";
+}
+<section class="surface form-narrow">
+    <h1 class="mb-4">Quên mật khẩu</h1>
+    <form asp-action="QuenMatKhau" method="post" novalidate>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" type="email" autocomplete="email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="SoDienThoai" class="form-label"></label>
+            <input asp-for="SoDienThoai" class="form-control" type="tel" autocomplete="tel" />
+            <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="MatKhauMoi" class="form-label"></label>
+            <input asp-for="MatKhauMoi" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="MatKhauMoi" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="NhapLaiMatKhauMoi" class="form-label"></label>
+            <input asp-for="NhapLaiMatKhauMoi" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="NhapLaiMatKhauMoi" class="text-danger"></span>
+        </div>
+        <button class="btn btn-primary" type="submit">Đặt lại mật khẩu</button>
+    </form>
+    <a class="d-inline-block mt-3" asp-action="DangNhap">Quay lại đăng nhập</a>
+</section>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

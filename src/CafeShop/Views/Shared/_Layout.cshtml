@@ -1,0 +1,99 @@
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@inject CafeShop.Services.GioHangService Gio
+@{
+    var controller = ViewContext.RouteData.Values["controller"] as string;
+}
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content="@Antiforgery.GetAndStoreTokens(Context).RequestToken" />
+    <title>@ViewData["Title"] · CafeShop</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/fonts.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="shop-body">
+    <partial name="_ThongBao" />
+    <header class="shop-header">
+        <nav class="container navbar navbar-expand-lg" aria-label="Điều hướng chính">
+            <a class="navbar-brand brand" asp-controller="TrangChu" asp-action="Index" aria-label="Trang chủ CafeShop">
+                <img src="~/images/kafra/logo.png" width="292" height="88" alt="Kafra" asp-append-version="true" />
+            </a>
+            <div class="d-flex align-items-center gap-2 order-lg-last">
+                <a class="cart-link" asp-controller="GioHang" asp-action="Index">
+                    Giỏ hàng <span id="gio-hang-so-luong" class="cart-count" aria-live="polite">@Gio.DemSoLuong()</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#shop-nav"
+                        aria-controls="shop-nav" aria-expanded="false" aria-label="Mở menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+            <div class="collapse navbar-collapse" id="shop-nav">
+                <div class="navbar-nav gap-lg-2">
+                    <a class="nav-link" asp-controller="TrangChu" asp-action="Index" aria-current='@(controller == "TrangChu" ? "page" : null)'>Trang chủ</a>
+                    <a class="nav-link" asp-controller="SanPham" asp-action="Index" aria-current='@(controller == "SanPham" ? "true" : null)'>Sản phẩm</a>
+                </div>
+                <form class="shop-search d-flex my-2 my-lg-0" asp-controller="SanPham" asp-action="Index" method="get" role="search">
+                    <input class="form-control" type="search" name="tuKhoa" value="@Context.Request.Query["tuKhoa"]"
+                           placeholder="Tìm sản phẩm" aria-label="Tìm theo tên sản phẩm" />
+                    <button class="btn btn-outline-primary" type="submit">Tìm</button>
+                </form>
+                <div class="dropdown pb-2 pb-lg-0">
+                    <button class="btn account-menu dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        @(User.Identity?.Name ?? "Tài khoản")
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-lg-end">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li><a class="dropdown-item" asp-controller="TaiKhoan" asp-action="HoSo">Hồ sơ cá nhân</a></li>
+                            <li><a class="dropdown-item" asp-controller="TaiKhoan" asp-action="DoiMatKhau">Đổi mật khẩu</a></li>
+                            @if (User.IsInRole(HangSo.VaiTro.KhachHang))
+                            {
+                                <li><a class="dropdown-item" asp-controller="DonHang" asp-action="Index">Đơn hàng của tôi</a></li>
+                            }
+                            @if (User.IsInRole(HangSo.VaiTro.Admin))
+                            {
+                                <li><a class="dropdown-item" asp-controller="AdminDashboard" asp-action="Index">Quản trị</a></li>
+                            }
+                            <li>
+                                <form asp-controller="TaiKhoan" asp-action="DangXuat" method="post">
+                                    <button type="submit" class="dropdown-item">Đăng xuất</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li><a class="dropdown-item" asp-controller="TaiKhoan" asp-action="DangNhap">Đăng nhập</a></li>
+                            <li><a class="dropdown-item" asp-controller="TaiKhoan" asp-action="DangKy">Đăng ký</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="shop-main" id="noi-dung">
+        @await RenderSectionAsync("DauTrang", required: false)
+        <div class="container shop-content">@RenderBody()</div>
+    </main>
+    <footer class="shop-footer">
+        <div class="container d-flex flex-wrap justify-content-between align-items-end gap-4">
+            <div>
+                <a class="brand" asp-controller="TrangChu" asp-action="Index" aria-label="Trang chủ CafeShop">
+                    <img src="~/images/kafra/logo.png" width="292" height="88" alt="Kafra" asp-append-version="true" />
+                </a>
+                <p class="mb-0">Cà phê và đồ uống giải khát</p>
+            </div>
+            <nav aria-label="Liên kết cuối trang">
+                <a asp-controller="TrangChu" asp-action="Index">Trang chủ</a>
+                <a asp-controller="SanPham" asp-action="Index">Sản phẩm</a>
+            </nav>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

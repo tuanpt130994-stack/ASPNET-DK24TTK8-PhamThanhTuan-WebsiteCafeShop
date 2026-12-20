@@ -1,0 +1,12 @@
+@model int
+@{
+    ViewData["Title"] = Model == 404 ? "Không tìm thấy trang" : "Đã xảy ra lỗi";
+}
+<div class="surface empty-state">
+    <h1>@ViewData["Title"]</h1>
+    @if (Model != 404)
+    {
+        <p>Vui lòng thử lại sau.</p>
+    }
+    <a class="btn btn-primary" asp-controller="TrangChu" asp-action="Index">Về trang chủ</a>
+</div>

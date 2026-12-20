@@ -1,0 +1,58 @@
+@model DashboardViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Tổng quan";
+    var chiSo = new (string Ten, string So)[]
+    {
+        ("Sản phẩm", Model.TongSanPham.ToString()), ("Khách hàng", Model.TongKhachHang.ToString()),
+        ("Đơn hàng", Model.TongDonHang.ToString()), ("Đơn chờ xác nhận", Model.DonChoXacNhan.ToString()),
+        ("Doanh thu đơn hoàn thành", Model.DoanhThu.DinhDangTien())
+    };
+}
+<h1 class="mb-4">Tổng quan</h1>
+<div class="row g-3 mb-4">
+    @foreach (var muc in chiSo)
+    {
+        <div class="col-6 col-md-4 col-xl"><div class="metric"><span>@muc.Ten</span><strong>@muc.So</strong></div></div>
+    }
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <section class="surface h-100">
+            <h2>Đơn hàng theo trạng thái</h2>
+            <ul class="list-group list-group-flush">
+                @foreach (var trangThai in HangSo.TrangThaiDonHang.TatCa)
+                {
+                    <li class="list-group-item bg-transparent px-0 d-flex justify-content-between align-items-center">
+                        <partial name="_TrangThaiDon" model="trangThai" />
+                        <strong>@Model.SoDonTheoTrangThai.GetValueOrDefault(trangThai)</strong>
+                    </li>
+                }
+            </ul>
+        </section>
+    </div>
+    <div class="col-md-6">
+        <section class="surface h-100">
+            <h2>Sản phẩm bán chạy</h2>
+            @if (Model.TopSanPham.Count == 0)
+            {
+                <p class="text-muted mb-0">Chưa có đơn hàng hoàn thành.</p>
+            }
+            <ul class="list-group list-group-flush">
+                @foreach (var sanPham in Model.TopSanPham)
+                {
+                    <li class="list-group-item bg-transparent px-0 d-flex justify-content-between gap-2">
+                        <span>@sanPham.TenSanPham</span><strong>@sanPham.SoLuongBan</strong>
+                    </li>
+                }
+            </ul>
+        </section>
+    </div>
+</div>
+<section class="surface">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <h2 class="mb-0">Đơn hàng mới nhất</h2>
+        <a asp-controller="AdminDonHang" asp-action="Index">Xem tất cả đơn hàng</a>
+    </div>
+    <partial name="_BangDonHang" model="Model.DonMoiNhat" />
+</section>

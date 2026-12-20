@@ -1,0 +1,24 @@
+@model AdminDonHangDanhSachViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Đơn hàng";
+}
+<h1 class="mb-4">Đơn hàng</h1>
+<form class="surface d-flex flex-wrap align-items-end gap-3 mb-3" asp-action="Index" method="get">
+    <div>
+        <label class="form-label" for="trang-thai">Trạng thái đơn</label>
+        <select class="form-select" id="trang-thai" name="trangThai">
+            <option value="">Tất cả trạng thái</option>
+            @foreach (var trangThai in HangSo.TrangThaiDonHang.TatCa)
+            {
+                <option value="@trangThai" selected="@(trangThai == Model.TrangThaiDangLoc)">@HangSo.TrangThaiDonHang.Ten(trangThai)</option>
+            }
+        </select>
+    </div>
+    <button class="btn btn-primary" type="submit">Lọc</button>
+    <a class="btn btn-link" asp-action="Index">Bỏ lọc</a>
+</form>
+<section class="surface">
+    <partial name="_BangDonHang" model="Model.DonHangs.Items" />
+    <partial name="_PhanTrang" model="Model.DonHangs" />
+</section>

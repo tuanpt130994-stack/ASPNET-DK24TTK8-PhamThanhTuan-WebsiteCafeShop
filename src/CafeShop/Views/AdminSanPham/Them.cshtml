@@ -1,0 +1,15 @@
+@model SanPhamFormViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Thêm sản phẩm";
+}
+<a asp-action="Index">← Danh sách sản phẩm</a>
+<h1 class="my-3">Thêm sản phẩm</h1>
+<form class="surface" asp-action="Them" method="post" enctype="multipart/form-data" novalidate>
+    <partial name="_Form" model="Model" />
+    <button class="btn btn-primary" type="submit">Thêm sản phẩm</button>
+    <a class="btn btn-link" asp-action="Index">Quay lại</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

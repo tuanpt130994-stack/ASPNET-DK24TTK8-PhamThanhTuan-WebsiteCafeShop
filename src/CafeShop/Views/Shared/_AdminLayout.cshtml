@@ -1,0 +1,60 @@
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    var hienTai = ViewContext.RouteData.Values["controller"] as string;
+    var menu = new (string Controller, string Ten)[]
+    {
+        ("AdminDashboard", "Tổng quan"), ("AdminDanhMuc", "Danh mục"),
+        ("AdminSanPham", "Sản phẩm"), ("AdminDonHang", "Đơn hàng"),
+        ("AdminNguoiDung", "Người dùng")
+    };
+}
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content="@Antiforgery.GetAndStoreTokens(Context).RequestToken" />
+    <title>@ViewData["Title"] · Quản trị CafeShop</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/fonts.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+    <partial name="_ThongBao" />
+    <aside class="offcanvas-lg offcanvas-start admin-sidebar" tabindex="-1" id="admin-menu" aria-labelledby="admin-menu-label">
+        <div class="sidebar-brand d-flex align-items-center justify-content-between">
+            <a class="brand" id="admin-menu-label" asp-controller="AdminDashboard" asp-action="Index" aria-label="Tổng quan quản trị CafeShop">
+                <img src="~/images/kafra/logo.png" width="292" height="88" alt="Kafra" asp-append-version="true" />
+            </a>
+            <button class="btn-close btn-close-white d-lg-none" type="button" data-bs-dismiss="offcanvas"
+                    data-bs-target="#admin-menu" aria-label="Đóng menu"></button>
+        </div>
+        <nav class="sidebar-nav" aria-label="Menu quản trị">
+            @foreach (var muc in menu)
+            {
+                var active = muc.Controller == hienTai;
+                <a class="sidebar-link @(active ? "active" : "")" aria-current="@(active ? "page" : null)"
+                   asp-controller="@muc.Controller" asp-action="Index">@muc.Ten</a>
+            }
+            <hr />
+            <a class="sidebar-link" asp-controller="TrangChu" asp-action="Index">Về trang chủ</a>
+            <form asp-controller="TaiKhoan" asp-action="DangXuat" method="post">
+                <button type="submit" class="sidebar-link">Đăng xuất</button>
+            </form>
+        </nav>
+    </aside>
+    <div class="admin-content">
+        <header class="admin-topbar">
+            <button class="btn btn-outline-primary d-lg-none" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#admin-menu" aria-controls="admin-menu">Menu</button>
+            <span class="fw-semibold d-none d-sm-inline">Quản trị cửa hàng</span>
+            <a class="ms-auto fw-semibold text-truncate" asp-controller="TaiKhoan" asp-action="HoSo">@User.Identity?.Name</a>
+        </header>
+        <main class="admin-main">@RenderBody()</main>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

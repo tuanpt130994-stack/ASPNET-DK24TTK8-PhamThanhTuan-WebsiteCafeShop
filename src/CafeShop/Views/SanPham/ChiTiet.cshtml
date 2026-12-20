@@ -1,0 +1,45 @@
+@model SanPhamChiTietViewModel
+@{
+    ViewData["Title"] = Model.TenSanPham;
+}
+<div class="mb-3"><a asp-action="Index">Sản phẩm</a> <span aria-hidden="true">/</span>
+    <a asp-action="Index" asp-route-maDanhMuc="@Model.MaDanhMuc">@Model.TenDanhMuc</a>
+</div>
+<article class="surface">
+    <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+            <img class="product-detail-img" src="@Url.Content(Model.HinhAnh.DuongDanAnh())"
+                 alt="@(Model.HinhAnh is null ? "Chưa có ảnh sản phẩm" : Model.TenSanPham)" />
+        </div>
+        <div class="col-md-6">
+            <h1>@Model.TenSanPham</h1>
+            <p class="product-price fs-4">@Model.Gia.DinhDangTien()</p>
+            @if (!string.IsNullOrEmpty(Model.MoTa))
+            {
+                <p class="text-preline">@Model.MoTa</p>
+            }
+            <form class="form-them-gio" asp-controller="GioHang" asp-action="Them" method="post" novalidate>
+                <input type="hidden" name="maSanPham" value="@Model.MaSanPham" />
+                <label class="form-label" for="so-luong-them">Số lượng</label>
+                <div class="d-flex flex-wrap gap-2">
+                    <input class="form-control qty-input" id="so-luong-them" name="soLuong" value="1"
+                           type="number" min="1" max="99" step="1" required aria-describedby="loi-so-luong-them" />
+                    <button class="btn btn-primary" type="submit">Thêm vào giỏ</button>
+                </div>
+                <span class="text-danger loi-so-luong" id="loi-so-luong-them" aria-live="polite"></span>
+            </form>
+        </div>
+    </div>
+</article>
+@if (Model.LienQuan.Count > 0)
+{
+    <section class="section-gap">
+        <h2 class="mb-3">Sản phẩm cùng danh mục</h2>
+        <div class="row g-3 g-md-4">
+            @foreach (var sanPham in Model.LienQuan)
+            {
+                <div class="col-6 col-lg-3"><partial name="_SanPhamThe" model="sanPham" /></div>
+            }
+        </div>
+    </section>
+}

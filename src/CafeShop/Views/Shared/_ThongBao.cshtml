@@ -1,0 +1,13 @@
+@{
+    var ma = TempData["ThongBaoMa"] as string;
+    var loai = TempData["ThongBaoLoai"] as string ?? "info";
+    var noiDung = TempData["ThongBaoNoiDung"] as string;
+}
+<div id="thong-bao-khung" class="toast-host" aria-live="polite"
+     data-loi-mang-ma="@ThongBaoExtensions.ChoAjax(21, 0).Ma"
+     data-loi-mang="@ThongBaoExtensions.ChoAjax(21, 0).NoiDung">
+    @if (!string.IsNullOrEmpty(noiDung))
+    {
+        <div class="alert alert-@loai thong-bao shadow-sm" role="alert" data-ma="@ma">@noiDung</div>
+    }
+</div>

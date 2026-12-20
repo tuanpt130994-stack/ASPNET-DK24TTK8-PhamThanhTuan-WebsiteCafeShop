@@ -1,0 +1,68 @@
+@model GioHangViewModel
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+<h1 class="mb-4">Giỏ hàng</h1>
+@if (Model.Dong.Count == 0)
+{
+    <div class="surface empty-state">
+        <p>Giỏ hàng trống.</p>
+        <a class="btn btn-primary" asp-controller="SanPham" asp-action="Index">Xem sản phẩm</a>
+    </div>
+}
+else
+{
+    <form class="surface" asp-action="CapNhat" method="post" novalidate>
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead><tr><th scope="col">Sản phẩm</th><th scope="col">Đơn giá</th><th scope="col">Số lượng</th>
+                    <th scope="col">Thành tiền</th><th scope="col"><span class="visually-hidden">Thao tác</span></th></tr></thead>
+                <tbody>
+                    @foreach (var dong in Model.Dong)
+                    {
+                        var ma = dong.MaSanPham;
+                        var field = $"Dong[{ma}].SoLuong";
+                        <tr>
+                            <td data-label="Sản phẩm">
+                                <input type="hidden" name="Dong.Index" value="@ma" />
+                                <input type="hidden" name="Dong[@ma].MaSanPham" value="@ma" />
+                                <a class="d-flex align-items-center gap-2" asp-controller="SanPham" asp-action="ChiTiet" asp-route-id="@ma">
+                                    <img class="thumb-small" src="@Url.Content(dong.HinhAnh.DuongDanAnh())" alt="" /> @dong.TenSanPham
+                                </a>
+                            </td>
+                            <td data-label="Đơn giá" class="text-nowrap">@dong.DonGia.DinhDangTien()</td>
+                            <td data-label="Số lượng">
+                                @Html.TextBox(field, dong.SoLuong, new
+                                {
+                                    type = "number", min = 1, max = 99, step = 1, @class = "form-control qty-input",
+                                    aria_label = $"Số lượng {dong.TenSanPham}", data_val = "true",
+                                    data_val_required = NoiDungValidate.SoLuong, data_val_range = NoiDungValidate.SoLuong,
+                                    data_val_range_min = "1", data_val_range_max = "99"
+                                })
+                                @Html.ValidationMessage(field, null, new { @class = "text-danger" })
+                            </td>
+                            <td data-label="Thành tiền" class="text-nowrap fw-semibold">@dong.ThanhTien.DinhDangTien()</td>
+                            <td data-label="Thao tác">
+                                <button class="btn btn-sm btn-outline-danger" type="submit" asp-action="Xoa" asp-route-maSanPham="@ma"
+                                        formnovalidate data-xac-nhan="Xóa sản phẩm này khỏi giỏ?">Xóa</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-3">
+            <p class="mb-0">Tổng tiền <strong class="ms-2 fs-5">@Model.TongTien.DinhDangTien()</strong></p>
+            <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-outline-primary" type="submit">Cập nhật giỏ hàng</button>
+                @if (!User.IsInRole(HangSo.VaiTro.Admin))
+                {
+                    <a class="btn btn-primary" asp-controller="DonHang" asp-action="DatHang">Đặt hàng</a>
+                }
+            </div>
+        </div>
+    </form>
+}
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

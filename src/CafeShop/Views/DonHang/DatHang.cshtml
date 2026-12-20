@@ -1,0 +1,53 @@
+@model DatHangViewModel
+@{
+    ViewData["Title"] = "Đặt hàng";
+}
+<h1 class="mb-4">Đặt hàng</h1>
+<div class="row g-4">
+    <div class="col-lg-7">
+        <form class="surface" asp-action="DatHang" method="post" novalidate>
+            <h2 class="h4 mb-3">Thông tin nhận hàng</h2>
+            <div class="mb-3">
+                <label asp-for="TenNguoiNhan" class="form-label"></label>
+                <input asp-for="TenNguoiNhan" class="form-control" autocomplete="name" />
+                <span asp-validation-for="TenNguoiNhan" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="SoDienThoaiNhan" class="form-label"></label>
+                <input asp-for="SoDienThoaiNhan" class="form-control" type="tel" autocomplete="tel" />
+                <span asp-validation-for="SoDienThoaiNhan" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="DiaChiGiao" class="form-label"></label>
+                <input asp-for="DiaChiGiao" class="form-control" autocomplete="street-address" />
+                <span asp-validation-for="DiaChiGiao" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="GhiChu" class="form-label"></label>
+                <textarea asp-for="GhiChu" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="GhiChu" class="text-danger"></span>
+            </div>
+            <p class="text-muted">Thanh toán khi nhận hàng.</p>
+            <button type="submit" class="btn btn-primary">Xác nhận đặt hàng</button>
+            <a class="btn btn-link" asp-controller="GioHang" asp-action="Index">Về giỏ hàng</a>
+        </form>
+    </div>
+    <div class="col-lg-5">
+        <section class="surface">
+            <h2 class="h4">Tóm tắt đơn hàng</h2>
+            <ul class="list-group list-group-flush">
+                @foreach (var dong in Model.Gio.Dong)
+                {
+                    <li class="list-group-item bg-transparent px-0 d-flex justify-content-between gap-3">
+                        <span>@dong.TenSanPham <span class="text-muted">× @dong.SoLuong</span></span>
+                        <span class="text-nowrap">@dong.ThanhTien.DinhDangTien()</span>
+                    </li>
+                }
+            </ul>
+            <p class="border-top pt-3 mb-0 d-flex justify-content-between gap-2">Tổng tiền <strong>@Model.Gio.TongTien.DinhDangTien()</strong></p>
+        </section>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

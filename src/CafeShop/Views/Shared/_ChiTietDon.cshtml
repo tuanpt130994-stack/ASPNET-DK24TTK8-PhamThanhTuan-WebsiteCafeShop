@@ -1,0 +1,36 @@
+@model DonHangChiTietViewModel
+<section class="surface mb-3">
+    <h2 class="h4">Thông tin giao hàng</h2>
+    <dl class="row mb-0 order-details">
+        <dt class="col-sm-4">Người nhận</dt><dd class="col-sm-8">@Model.TenNguoiNhan</dd>
+        <dt class="col-sm-4">Số điện thoại</dt><dd class="col-sm-8">@Model.SoDienThoaiNhan</dd>
+        <dt class="col-sm-4">Địa chỉ</dt><dd class="col-sm-8">@Model.DiaChiGiao</dd>
+        <dt class="col-sm-4">Ghi chú</dt><dd class="col-sm-8">@(string.IsNullOrEmpty(Model.GhiChu) ? "Không có" : Model.GhiChu)</dd>
+        <dt class="col-sm-4">Ngày đặt</dt><dd class="col-sm-8">@Model.NgayDat.NgayGio()</dd>
+        @if (Model.NgayCapNhat is { } ngay)
+        {
+            <dt class="col-sm-4">Cập nhật trạng thái</dt><dd class="col-sm-8">@ngay.NgayGio()</dd>
+        }
+        <dt class="col-sm-4">Thanh toán</dt><dd class="col-sm-8 mb-0">Khi nhận hàng</dd>
+    </dl>
+</section>
+<section class="surface">
+    <h2 class="h4">Sản phẩm trong đơn</h2>
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th scope="col">Sản phẩm</th><th scope="col">Đơn giá</th><th scope="col">Số lượng</th><th scope="col">Thành tiền</th></tr></thead>
+            <tbody>
+                @foreach (var dong in Model.Dong)
+                {
+                    <tr>
+                        <td data-label="Sản phẩm"><div class="d-flex align-items-center gap-2"><img class="thumb-small" src="@Url.Content(dong.HinhAnh.DuongDanAnh())" alt="" />@dong.TenSanPham</div></td>
+                        <td data-label="Đơn giá" class="text-nowrap">@dong.DonGia.DinhDangTien()</td>
+                        <td data-label="Số lượng">@dong.SoLuong</td>
+                        <td data-label="Thành tiền" class="text-nowrap">@dong.ThanhTien.DinhDangTien()</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="text-end fs-5 mb-0 mt-3">Tổng tiền <strong class="ms-2">@Model.TongTien.DinhDangTien()</strong></p>
+</section>

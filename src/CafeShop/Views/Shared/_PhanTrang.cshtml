@@ -1,0 +1,37 @@
+@model ThongTinPhanTrang
+@{
+    string DiaChi(int trang)
+    {
+        var query = Context.Request.Query
+            .Where(p => !string.Equals(p.Key, "trang", StringComparison.OrdinalIgnoreCase))
+            .SelectMany(p => p.Value.Select(v => new KeyValuePair<string, string?>(p.Key, v)))
+            .Append(new KeyValuePair<string, string?>("trang", trang.ToString()));
+        return Context.Request.PathBase.Add(Context.Request.Path) + QueryString.Create(query).Value;
+    }
+}
+@if (Model.TongTrang > 1)
+{
+    <nav class="mt-4" aria-label="Phân trang">
+        <ul class="pagination flex-wrap justify-content-center mb-0">
+            @if (Model.Trang > 1)
+            {
+                <li class="page-item"><a class="page-link" href="@DiaChi(Model.Trang - 1)">Trước</a></li>
+            }
+            @for (var trang = Math.Max(1, Model.Trang - 2); trang <= Math.Min(Model.TongTrang, Model.Trang + 2); trang++)
+            {
+                if (trang == Model.Trang)
+                {
+                    <li class="page-item active"><span class="page-link" aria-current="page">@trang</span></li>
+                }
+                else
+                {
+                    <li class="page-item"><a class="page-link" href="@DiaChi(trang)">@trang</a></li>
+                }
+            }
+            @if (Model.Trang < Model.TongTrang)
+            {
+                <li class="page-item"><a class="page-link" href="@DiaChi(Model.Trang + 1)">Sau</a></li>
+            }
+        </ul>
+    </nav>
+}

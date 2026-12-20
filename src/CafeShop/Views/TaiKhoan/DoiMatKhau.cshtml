@@ -1,0 +1,29 @@
+@model DoiMatKhauViewModel
+@{
+    ViewData["Title"] = "Đổi mật khẩu";
+}
+<section class="surface form-narrow">
+    <h1 class="mb-4">Đổi mật khẩu</h1>
+    <form asp-action="DoiMatKhau" method="post" novalidate>
+        <div class="mb-3">
+            <label asp-for="MatKhauHienTai" class="form-label"></label>
+            <input asp-for="MatKhauHienTai" class="form-control" autocomplete="current-password" />
+            <span asp-validation-for="MatKhauHienTai" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="MatKhauMoi" class="form-label"></label>
+            <input asp-for="MatKhauMoi" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="MatKhauMoi" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="NhapLaiMatKhauMoi" class="form-label"></label>
+            <input asp-for="NhapLaiMatKhauMoi" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="NhapLaiMatKhauMoi" class="text-danger"></span>
+        </div>
+        <button class="btn btn-primary" type="submit">Đổi mật khẩu</button>
+    </form>
+    <a class="d-inline-block mt-3" asp-action="HoSo">Về hồ sơ cá nhân</a>
+</section>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

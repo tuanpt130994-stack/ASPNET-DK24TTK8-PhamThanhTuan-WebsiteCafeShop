@@ -1,0 +1,26 @@
+@model IReadOnlyList<AdminDonHangItemViewModel>
+@if (Model.Count == 0)
+{
+    <p class="text-muted py-3 mb-0">Không có đơn hàng phù hợp.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th scope="col">Mã đơn</th><th scope="col">Khách hàng</th><th scope="col">Ngày đặt</th>
+                <th scope="col">Tổng tiền</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead>
+            <tbody>
+                @foreach (var don in Model)
+                {
+                    <tr>
+                        <td data-label="Mã đơn" class="fw-semibold">@don.MaHienThi</td><td data-label="Khách hàng">@don.TenKhach</td>
+                        <td data-label="Ngày đặt" class="text-nowrap">@don.NgayDat.NgayGio()</td><td data-label="Tổng tiền" class="text-nowrap">@don.TongTien.DinhDangTien()</td>
+                        <td data-label="Trạng thái"><partial name="_TrangThaiDon" model="don.TrangThai" /></td>
+                        <td data-label="Thao tác"><a class="btn btn-outline-primary btn-sm text-nowrap" asp-controller="AdminDonHang" asp-action="ChiTiet"
+                               asp-route-id="@don.MaDonHang">Chi tiết</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

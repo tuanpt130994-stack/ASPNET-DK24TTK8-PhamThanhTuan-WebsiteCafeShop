@@ -1,0 +1,33 @@
+@model AdminDonHangChiTietViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = $"Đơn hàng {Model.MaHienThi}";
+}
+<a asp-action="Index">← Danh sách đơn hàng</a>
+<div class="d-flex flex-wrap align-items-center gap-3 my-3">
+    <h1 class="mb-0">Đơn hàng @Model.MaHienThi</h1>
+    <partial name="_TrangThaiDon" model="Model.TrangThai" />
+</div>
+<section class="surface mb-3">
+    <h2>Thông tin khách hàng</h2>
+    <dl class="row mb-0 order-details">
+        <dt class="col-sm-4">Họ tên</dt><dd class="col-sm-8">@Model.HoTenKhach</dd>
+        <dt class="col-sm-4">Email</dt><dd class="col-sm-8">@Model.EmailKhach</dd>
+        <dt class="col-sm-4">Số điện thoại tài khoản</dt><dd class="col-sm-8 mb-0">@Model.SoDienThoaiKhach</dd>
+    </dl>
+</section>
+<partial name="_ChiTietDon" model="Model" />
+@if (Model.TrangThaiTiepTheo.Length > 0)
+{
+    <form class="surface mt-3" asp-action="CapNhatTrangThai" asp-route-id="@Model.MaDonHang" method="post"
+          data-xac-nhan="Bạn muốn cập nhật trạng thái đơn hàng này?">
+        <h2>Cập nhật trạng thái</h2>
+        <div class="d-flex flex-wrap gap-2">
+            @foreach (var trangThai in Model.TrangThaiTiepTheo)
+            {
+                var nut = trangThai == HangSo.TrangThaiDonHang.DaHuy ? "btn-outline-danger" : "btn-primary";
+                <button class="btn @nut" type="submit" name="trangThaiMoi" value="@trangThai">@HangSo.TrangThaiDonHang.Ten(trangThai)</button>
+            }
+        </div>
+    </form>
+}
